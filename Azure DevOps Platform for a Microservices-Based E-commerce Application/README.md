@@ -261,9 +261,9 @@ This project uses a **minimum-cost, provision-when-needed** approach.
 
 The diagram below is the original architecture reference supplied for this project. It is preserved as a reference, not presented as our completed implementation. We will compare our design against it as we build and document any deliberate changes.
 
-![Original LinkedIn reference architecture](docs/architecture/original-linkedin-architecture.webp)
+![Original LinkedIn reference architecture](docs/architecture/original-linkedin-architecture.jpeg)
 
-[Open the original architecture image](docs/architecture/original-linkedin-architecture.webp)
+[Open the original architecture image](docs/architecture/original-linkedin-architecture.jpeg)
 
 ### What the reference diagram depicts
 
