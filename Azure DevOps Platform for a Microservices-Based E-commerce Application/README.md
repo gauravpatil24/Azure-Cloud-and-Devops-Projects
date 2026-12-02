@@ -256,3 +256,27 @@ This project uses a **minimum-cost, provision-when-needed** approach.
 - Validate commands and configuration against selected tool versions at implementation time.
 - Technology choices marked optional are not commitments; document changes in `docs/decisions/`.
 - Record real issues and their fixes in `docs/troubleshooting/`.
+
+## Original reference architecture from the LinkedIn post
+
+The diagram below is the original architecture reference supplied for this project. It is preserved as a reference, not presented as our completed implementation. We will compare our design against it as we build and document any deliberate changes.
+
+![Original LinkedIn reference architecture](docs/architecture/original-linkedin-architecture.webp)
+
+[Open the original architecture image](docs/architecture/original-linkedin-architecture.webp)
+
+### What the reference diagram depicts
+
+- **Source & automation:** GitHub repository and PowerShell initialization.
+- **Azure DevOps CI/CD:** Separate application and infrastructure pipelines.
+- **Application pipeline:** Build, test, push image, create Kubernetes secrets, and deploy to Kubernetes.
+- **Infrastructure pipeline:** Prepare Terraform, validate, generate a plan, require manual approval, and apply.
+- **Azure infrastructure:** Terraform, remote state storage, Key Vault, Azure Container Registry, Log Analytics, and an AKS cluster.
+- **AKS runtime:** API Gateway / Ingress, Cert-Manager, Kubernetes Secrets, and frontend plus product, order, payment and user services.
+- **External integrations:** DNS, MongoDB Atlas and an external payment provider.
+
+### Reference architecture vs. our planned scope
+
+Our initial project blueprint currently specifies React, Node.js/Express product/user/order services, MongoDB Atlas, Terraform, Azure DevOps, ACR, AKS, NGINX Ingress, Cert-Manager, Key Vault and Azure Monitor. The reference diagram additionally depicts a payment service/provider integration, API Gateway / Ingress, PowerShell initialization, and Log Analytics. We will decide whether to include the payment integration and how to implement the gateway after Phase 1 design; these are not yet implemented.
+
+**Important:** The reference image shows a design, not proof that the resources or pipelines exist in our environment. Our own implementation architecture and deployment evidence will be documented separately as the project progresses.
